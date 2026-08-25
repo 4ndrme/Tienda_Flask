@@ -1,48 +1,56 @@
 {% extends "base.html" %}
 
-{% block titulo %}{{ producto.nombre }} — Tienda Online{% endblock %}
+{% block titulo %}{{ producto.nombre }} - TiendaTech{% endblock %}
 
 {% block content %}
-    <a href="{{ url_for('inicio') }}" class="btn btn-outline-secondary mb-3">← Volver al catálogo</a>
-
-    <div class="card">
-        <div class="card-body">
-            <span class="badge bg-secondary mb-2">{{ producto.tipo }}</span>
-            <h1>{{ producto.nombre }}</h1>
-            <p class="text-muted">Código: {{ producto.codigo }}</p>
-            <p class="fs-3 fw-bold">${{ "%.2f"|format(producto.precio_final()) }}</p>
-            <p>Stock disponible: {{ producto.stock }}</p>
-
-            {% if producto.tipo == "fisico" %}
-                <hr>
-                <h5>Detalles de envío</h5>
-                <p>Peso: {{ producto.peso_kg }} kg</p>
-            {% elif producto.tipo == "digital" %}
-                <hr>
-                <h5>Detalles de licencia</h5>
-                <p>Tipo de licencia: {{ producto.licencia|capitalize }}</p>
-            {% elif producto.tipo == "perecible" %}
-                <hr>
-                <h5>Detalles de vencimiento</h5>
-                <p>Días para vencer: {{ producto.dias_para_vencer }}</p>
-            {% endif %}
+<div class="card shadow-lg mt-4">
+    <div class="row g-0">
+        <div class="col-md-5">
+            <img src="{{ url_for('static', filename='uploads/' ~ producto.imagen) }}" class="img-fluid rounded-start h-100" style="object-fit: cover;" alt="{{ producto.nombre }}">
         </div>
+        <div class="col-md-7">
+            <div class="card-body p-5">
+                <h2 class="card-title text-cyan">{{ producto.nombre }}</h2>
+                <p class="text-muted mb-4">Código: {{ producto.codigo }} | Tipo: {{ producto.tipo|capitalize }}</p>
+                <div class="mb-4">
+                    <h5 class="text-light">Descripción:</h5>
+                    <p class="text-secondary" style="line-height: 1.6;">
+                        {{ producto.descripcion or 'Sin descripción disponible por el momento.' }}
+                    </p>
+                </div>
+                
+                <h3 class="mb-4 text-light">Precio: ${{ "%.2f"|format(producto.precio_final()) }}</h3>
+                
+                <div class="mb-4">
+                    <span class="badge {% if producto.stock > 0 %}bg-success{% else %}bg-danger{% endif %} fs-6">
+                        Stock disponible: {{ producto.stock }}
+                    </span>
+                </div>
 
-        {% if session.get('usuario_id') %}
-<hr>
-<div class="d-flex gap-2">
-    <a href="{{ url_for('editar_producto', producto_id=producto.id) }}"
-       class="btn btn-outline-primary">
-        ✏️ Editar
-    </a>
-    <form action="{{ url_for('eliminar_producto', producto_id=producto.id) }}"
-          method="POST"
-          onsubmit="return confirm('¿Seguro que quieres desactivar este producto?');">
-        <button type="submit" class="btn btn-outline-danger">
-            🗑️ Desactivar
-        </button>
-    </form>
-</div>
-{% endif %}
+                <div class="d-flex gap-3 mt-5">
+                    {% if session.get('usuario_id') %}
+                        <form action="{{ url_for('agregar_al_carrito', producto_id=producto.id) }}" method="POST">
+                            <button type="submit" class="btn btn-cyan btn-lg">Añadir al Carrito 🛒</button>
+                        </form>
+                    {% endif %}
+                    
+                    <a href="{{ url_for('inicio') }}" class="btn btn-outline-light btn-lg">Volver</a>
+                </div>
+
+                {% if session.get('usuario_rol') == 'admin' %}
+                <hr class="border-secondary mt-5">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="text-muted small">Opciones de Administrador:</span>
+                    <div>
+                        <a href="{{ url_for('editar_producto', producto_id=producto.id) }}" class="btn btn-outline-warning btn-sm me-2">Editar Producto</a>
+                        <form action="{{ url_for('eliminar_producto', producto_id=producto.id) }}" method="POST" class="d-inline" onsubmit="return confirm('¿Seguro que deseas desactivar este producto?');">
+                            <button type="submit" class="btn btn-outline-danger btn-sm">Eliminar</button>
+                        </form>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
     </div>
+</div>
 {% endblock %}

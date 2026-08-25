@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block titulo %}Iniciar Sesión - TiendaTech{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow-lg">
+            <div class="card-header bg-transparent border-secondary text-center pb-0 pt-4">
+                <h3 class="text-cyan">Bienvenido de nuevo</h3>
+                <p class="text-muted small">Ingresa tus credenciales para continuar</p>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Correo Electrónico</label>
+                        <input type="email" class="form-control bg-dark text-light border-secondary" name="email" required autofocus>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label">Contraseña</label>
+                        <input type="password" class="form-control bg-dark text-light border-secondary" name="password" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-cyan w-100 fs-5 mb-3">Ingresar</button>
+                </form>
+                
+                <div class="text-center mt-3">
+                    <p class="text-muted mb-0">
+                        ¿No tienes una cuenta? 
+                        <a href="{{ url_for('registro') }}" class="text-cyan text-decoration-none">Regístrate aquí</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

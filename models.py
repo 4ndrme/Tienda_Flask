@@ -32,9 +32,11 @@ class Producto(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     codigo = db.Column(db.String(120), nullable=False)
     nombre = db.Column(db.String(120), nullable=False)
+    descripcion = db.Column(db.Text, nullable=True)
     precio_base = db.Column(db.Float, nullable=False)
     stock = db.Column(db.Integer, default=0)
     activo = db.Column(db.Boolean, default=True)
+    imagen = db.Column(db.String(255), nullable=True, default='sin_imagen.png')
 
     # Columnas para el producto físico
     peso_kg = db.Column(db.Float, nullable=True)
@@ -55,11 +57,10 @@ class Producto(db.Model):
     }
 
     def precio_final(self):
-        return self.precio_base  # Ajusta esto según tu lógica de cálculo de precio
+        return self.precio_base  
 
     def ficha(self):
         return f"{self.codigo} | {self.nombre} | Precio Final: ${self.precio_final():.2f}"
-    #Revisar
     def __repr__(self):
         return f"<Producto {self.codigo} - {self.nombre}>"
 
